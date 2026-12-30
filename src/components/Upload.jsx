@@ -51,7 +51,7 @@ export default function Upload({ onReviewReady }) {
         onDragLeave={() => setDragActive(false)}
         onDrop={handleDrop}
         onClick={() => !loading && inputRef.current?.click()}
-        className={`border-2 border-dashed rounded-2xl p-8 sm:p-16 text-center cursor-pointer transition-all
+        className={`border-2 border-dashed rounded-2xl p-16 text-center mx-2 sm:mx-0 cursor-pointer transition-all
           ${dragActive ? "border-violet-500 bg-violet-50" : "border-gray-300 bg-white"}
           ${loading ? "opacity-60 cursor-wait" : "hover:border-violet-400 hover:bg-violet-50/50"}`}
       >
