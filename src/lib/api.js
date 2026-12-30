@@ -1,6 +1,6 @@
 // Single place that knows how to talk to the FastAPI backend.
 // Backend must be running locally: python -m uvicorn main:app --reload
-const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL = "https://legal-contract-review.onrender.com";
 
 async function handleResponse(resp) {
   if (!resp.ok) {
