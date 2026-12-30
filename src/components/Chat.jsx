@@ -36,7 +36,7 @@ export default function Chat({ reviewId }) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col h-[calc(100vh-6.5rem)]">
+    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col h-[26rem] lg:h-[calc(100vh-6.5rem)]">
       <div className="px-5 py-3 border-b border-gray-100 bg-gradient-to-r from-violet-50 to-fuchsia-50">
         <p className="font-semibold text-gray-800">Ask about this contract</p>
         <p className="text-xs text-gray-400">Answers are grounded in the contract's actual text.</p>
