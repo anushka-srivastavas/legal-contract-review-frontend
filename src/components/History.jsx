@@ -13,11 +13,22 @@ export default function History({ onOpenReview }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  function loadReviews() {
+    setLoading(true);
+    setError(null);
     listReviews()
       .then((data) => setReviews(data.reviews))
-      .catch((err) => setError(err.message || "Could not load past reviews."))
+      .catch(() =>
+        setError(
+          "The server is waking up (this can take up to a minute on first load) " +
+          "or had a hiccup. Click retry below."
+        )
+      )
       .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    loadReviews();
   }, []);
 
   async function handleOpen(reviewId) {
@@ -30,7 +41,17 @@ export default function History({ onOpenReview }) {
   }
 
   if (loading) return <p className="text-center text-gray-400 mt-12">Loading past reviews...</p>;
-  if (error) return <p className="text-center text-red-600 mt-12">{error}</p>;
+  if (error) return (
+    <div className="text-center mt-12">
+      <p className="text-red-600 mb-3">{error}</p>
+      <button
+        onClick={loadReviews}
+        className="px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700"
+      >
+        Retry
+      </button>
+    </div>
+  );
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-4">
