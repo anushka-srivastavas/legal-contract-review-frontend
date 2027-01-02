@@ -40,13 +40,13 @@ export default function History({ onOpenReview }) {
     }
   }
 
-  if (loading) return <p className="text-center text-gray-400 mt-12">Loading past reviews...</p>;
+  if (loading) return <p className="text-center text-blue-900/50 mt-12">Loading past reviews...</p>;
   if (error) return (
     <div className="text-center mt-12">
       <p className="text-red-600 mb-3">{error}</p>
       <button
         onClick={loadReviews}
-        className="px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700"
+        className="px-4 py-2 rounded-lg bg-blue-950 text-white text-sm font-medium hover:bg-blue-900"
       >
         Retry
       </button>
@@ -55,26 +55,26 @@ export default function History({ onOpenReview }) {
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-4">
-      <h2 className="text-xl font-bold text-gray-800 mb-5">Past Reviews</h2>
+      <h2 className="text-xl font-bold text-blue-950 mb-5">Past Reviews</h2>
       {reviews.length === 0 ? (
-        <p className="text-gray-400">No reviews yet — upload a contract to get started.</p>
+        <p className="text-blue-900/50">No reviews yet — upload a contract to get started.</p>
       ) : (
         <div className="space-y-2">
           {reviews.map((r) => (
             <button
               key={r.id}
               onClick={() => handleOpen(r.id)}
-              className="w-full text-left bg-white rounded-xl border border-gray-200 p-4 hover:border-violet-300 transition-colors flex items-center justify-between"
+              className="w-full text-left bg-white rounded-xl border border-gray-200 p-4 hover:border-blue-300 transition-colors flex items-center justify-between"
             >
               <div>
-                <p className="font-medium text-gray-800">{r.filename}</p>
-                <p className="text-xs text-gray-400">{new Date(r.created_at).toLocaleString()}</p>
+                <p className="font-medium text-blue-950">{r.filename}</p>
+                <p className="text-xs text-blue-900/50">{new Date(r.created_at).toLocaleString()}</p>
               </div>
               <div className="text-right">
                 <p className={`font-semibold ${BAND_COLOR[r.risk_band] || "text-gray-600"}`}>
                   {r.risk_band} ({r.risk_score})
                 </p>
-                <p className="text-xs text-gray-400 capitalize">{r.status.replace("_", " ")}</p>
+                <p className="text-xs text-blue-900/50 capitalize">{r.status.replace("_", " ")}</p>
               </div>
             </button>
           ))}

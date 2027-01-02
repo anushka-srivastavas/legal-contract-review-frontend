@@ -62,11 +62,11 @@ export default function Report({ review, onDecided }) {
         {/* LEFT: risk summary, findings, approval */}
         <div className="min-w-0">
           <div className="mb-6">
-            <p className="text-sm text-gray-400">{filename} · {clause_count} clauses found</p>
+            <p className="text-sm text-blue-900/50">{filename} · {clause_count} clauses found</p>
             <div className="flex items-center gap-3 mt-2">
               <span className={`w-3 h-3 rounded-full ${BAND_STYLES[risk.band] || "bg-gray-400"}`} />
-              <h2 className="text-2xl font-bold text-gray-800">
-                Risk: {risk.band} <span className="text-gray-400 font-normal text-lg">({risk.score}/100)</span>
+              <h2 className="text-2xl font-bold text-blue-950">
+                Risk: {risk.band} <span className="text-blue-900/50 font-normal text-lg">({risk.score}/100)</span>
               </h2>
             </div>
             {risk.floor_hit && (
@@ -81,35 +81,35 @@ export default function Report({ review, onDecided }) {
               <div key={pid} className="bg-white rounded-xl border border-gray-200 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-gray-800">{pid} · {detail.clause_heading || "No matching clause"}</p>
-                    {detail.page && <p className="text-xs text-gray-400">Page {detail.page}</p>}
+                    <p className="font-semibold text-blue-950">{pid} · {detail.clause_heading || "No matching clause"}</p>
+                    {detail.page && <p className="text-xs text-blue-900/50">Page {detail.page}</p>}
                   </div>
                   <StatusBadge status={detail.status} />
                 </div>
                 {detail.quote && (
-                  <p className="text-sm text-gray-600 italic mt-2 border-l-2 border-violet-200 pl-3">
+                  <p className="text-sm text-blue-900 italic mt-2 border-l-2 border-blue-200 pl-3">
                     "{detail.quote}"
                   </p>
                 )}
                 {detail.reasoning && (
-                  <p className="text-sm text-gray-500 mt-2">{detail.reasoning}</p>
+                  <p className="text-sm text-blue-900 mt-2">{detail.reasoning}</p>
                 )}
               </div>
             ))}
           </div>
 
-          <div className="mt-8 bg-gradient-to-br from-violet-50 to-fuchsia-50 rounded-xl border border-violet-200 p-5">
+          <div className="mt-8 bg-blue-50 rounded-xl border border-blue-200 p-5">
             {isDecided ? (
               <div>
-                <p className="font-semibold text-gray-800">
+                <p className="font-semibold text-blue-950">
                   {status === "approved" ? "✅ Approved" : "❌ Rejected"} by {decided_by}
                 </p>
-                <p className="text-xs text-gray-400 mt-1">{new Date(decided_at).toLocaleString()}</p>
-                {decision_notes && <p className="text-sm text-gray-600 mt-2">{decision_notes}</p>}
+                <p className="text-xs text-blue-900/50 mt-1">{new Date(decided_at).toLocaleString()}</p>
+                {decision_notes && <p className="text-sm text-blue-900 mt-2">{decision_notes}</p>}
               </div>
             ) : (
               <div>
-                <p className="font-semibold text-gray-800 mb-3">Human sign-off required</p>
+                <p className="font-semibold text-blue-950 mb-3">Human sign-off required</p>
                 <input
                   type="text"
                   placeholder="Your name"
@@ -129,14 +129,14 @@ export default function Report({ review, onDecided }) {
                   <button
                     disabled={submitting}
                     onClick={() => submitDecision("approved")}
-                    className="px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 disabled:opacity-50"
+                    className="px-4 py-2 rounded-lg bg-blue-950 text-white text-sm font-medium hover:bg-blue-900 disabled:opacity-50"
                   >
                     Approve
                   </button>
                   <button
                     disabled={submitting}
                     onClick={() => submitDecision("rejected")}
-                    className="px-4 py-2 rounded-lg bg-white border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+                    className="px-4 py-2 rounded-lg bg-white border border-gray-300 text-blue-950 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
                   >
                     Reject
                   </button>

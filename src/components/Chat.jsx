@@ -37,14 +37,14 @@ export default function Chat({ reviewId }) {
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col h-[26rem] lg:h-[calc(100vh-6.5rem)]">
-      <div className="px-5 py-3 border-b border-gray-100 bg-gradient-to-r from-violet-50 to-fuchsia-50">
-        <p className="font-semibold text-gray-800">Ask about this contract</p>
-        <p className="text-xs text-gray-400">Answers are grounded in the contract's actual text.</p>
+      <div className="px-5 py-3 border-b border-gray-100 bg-blue-50">
+        <p className="font-semibold text-blue-950">Ask about this contract</p>
+        <p className="text-xs text-blue-900/50">Answers are grounded in the contract's actual text.</p>
       </div>
 
       <div className="flex-1 min-h-[16rem] overflow-y-auto px-5 py-4 space-y-3">
         {messages.length === 0 && (
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-blue-900/50">
             Try asking something like "what's the payment term?" or "when can either party terminate?"
           </p>
         )}
@@ -52,18 +52,18 @@ export default function Chat({ reviewId }) {
           <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
             <div
               className={`inline-block max-w-[85%] rounded-xl px-3 py-2 text-sm text-left
-                ${m.role === "user" ? "bg-violet-600 text-white" : "bg-gray-100 text-gray-800"}`}
+                ${m.role === "user" ? "bg-blue-950 text-white" : "bg-blue-50 text-blue-950"}`}
             >
               {m.content}
             </div>
             {m.sources?.length > 0 && (
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-blue-900/50 mt-1">
                 Based on clause{m.sources.length > 1 ? "s" : ""}: {m.sources.map((s) => s.clause_no).join(", ")}
               </p>
             )}
           </div>
         ))}
-        {loading && <p className="text-sm text-gray-400">Thinking...</p>}
+        {loading && <p className="text-sm text-blue-900/50">Thinking...</p>}
         <div ref={bottomRef} />
       </div>
 
@@ -81,7 +81,7 @@ export default function Chat({ reviewId }) {
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 disabled:opacity-50"
+          className="px-4 py-2 rounded-lg bg-blue-950 text-white text-sm font-medium hover:bg-blue-900 disabled:opacity-50"
         >
           Ask
         </button>

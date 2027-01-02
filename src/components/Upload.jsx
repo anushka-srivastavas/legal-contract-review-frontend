@@ -35,10 +35,10 @@ export default function Upload({ onReviewReady }) {
   return (
     <div className="max-w-2xl mx-auto mt-12">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold text-blue-950">
           Legal Contract Review & Compliance
         </h1>
-        <p className="text-gray-500 mt-2">
+        <p className="text-blue-900 mt-2">
           Drop a contract PDF in and get an instant risk review.
         </p>
       </div>
@@ -52,8 +52,8 @@ export default function Upload({ onReviewReady }) {
         onDrop={handleDrop}
         onClick={() => !loading && inputRef.current?.click()}
         className={`border-2 border-dashed rounded-2xl p-16 text-center mx-2 sm:mx-0 cursor-pointer transition-all
-          ${dragActive ? "border-violet-500 bg-violet-50" : "border-gray-300 bg-white"}
-          ${loading ? "opacity-60 cursor-wait" : "hover:border-violet-400 hover:bg-violet-50/50"}`}
+          ${dragActive ? "border-blue-500 bg-blue-50" : "border-gray-300 bg-white"}
+          ${loading ? "opacity-60 cursor-wait" : "hover:border-blue-400 hover:bg-blue-50/50"}`}
       >
         <input
           ref={inputRef}
@@ -65,13 +65,13 @@ export default function Upload({ onReviewReady }) {
         {loading ? (
           <div>
             <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
-            <p className="text-gray-600 font-medium">AI is reviewing the contract...</p>
-            <p className="text-gray-400 text-sm mt-1">This can take up to 30 seconds (10 policy checks).</p>
+            <p className="text-blue-900 font-medium">AI is reviewing the contract...</p>
+            <p className="text-blue-900/50 text-sm mt-1">This can take up to 30 seconds (10 policy checks).</p>
           </div>
         ) : (
           <div>
-            <p className="text-gray-700 font-medium">Drag & drop a contract PDF here</p>
-            <p className="text-gray-400 text-sm mt-1">or click to browse</p>
+            <p className="text-blue-950 font-medium">Drag & drop a contract PDF here</p>
+            <p className="text-blue-900/50 text-sm mt-1">or click to browse</p>
           </div>
         )}
       </div>
