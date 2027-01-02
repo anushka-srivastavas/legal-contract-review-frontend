@@ -64,7 +64,7 @@ export default function Upload({ onReviewReady }) {
         />
         {loading ? (
           <div>
-            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
+            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-blue-200 border-t-blue-950" />
             <p className="text-blue-900 font-medium">AI is reviewing the contract...</p>
             <p className="text-blue-900/50 text-sm mt-1">This can take up to 30 seconds (10 policy checks).</p>
           </div>
